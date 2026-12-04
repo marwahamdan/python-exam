@@ -13,7 +13,7 @@
 </style>
 <script>
   const TEACHER_EMAIL = "meshohamdan57@gmail.com"; // ← إيميل المعلّم
-  const EXAM_ID = "python-basics-kids-v1";         // غيّره إذا أردت السماح بمحاولة جديدة على نفس الجهاز
+  const EXAM_ID = "python-basics-kids-v2";        // غيّره إذا أردت السماح بمحاولة جديدة على نفس الجهاز
 </script>
 <style>
 :root{
@@ -68,7 +68,7 @@ pre.code{direction:ltr;text-align:left;background:var(--code-bg);color:var(--cod
 .msg{font-size:20px;font-weight:700;margin:8px 0 16px}
 .status{margin-top:16px;padding:12px;border-radius:14px;font-weight:600}
 .status.ok{background:#e0f5ef;color:#1d6f65}.status.wait{background:#fff6d6;color:#7a5b00}.status.err{background:#ffe3e6;color:#a4161a}
-.hidden{display:none}
+.hidden{display:none !important}
 .confetti{position:fixed;top:-20px;font-size:26px;animation:fall linear forwards;pointer-events:none;z-index:9}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 .modal{position:fixed;inset:0;background:rgba(20,22,40,.45);display:grid;place-items:center;padding:16px;z-index:10}
@@ -272,6 +272,7 @@ $("cancelBtn").onclick = ()=> $("confirmBox").classList.add("hidden");
 $("okBtn").onclick = ()=>{ $("confirmBox").classList.add("hidden"); finish(); };
 
 function finish(){
+  if(!started || !student.name) return; // لا تسليم قبل بدء الامتحان
   let right = 0;
   const lines = [], wrongShort = [];
   QS.forEach((q,i)=>{
@@ -335,6 +336,11 @@ async function sendEmail(payload, wrongShort, r){
         st.className="status ok"; st.textContent="✅ تم إرسال نتيجتك إلى المعلّم بنجاح!";
         store.set(KEY, {...r, sent:true}); return;
       }
+      if(/activat/i.test(j.message||"")){
+        st.className="status wait";
+        st.textContent="📩 أول إرسال: وصلت رسالة تفعيل إلى إيميل المعلّم. بعد الضغط على Activate ستصل النتائج تلقائياً.";
+        return;
+      }
       throw new Error(j.message||"send failed");
     }catch(e){ /* ننتقل للخطة البديلة */ }
   }
@@ -352,9 +358,14 @@ function confetti(){
     document.body.appendChild(s);setTimeout(()=>s.remove(),5000);}
 }
 
+// إعادة فتح الامتحان على هذا الجهاز (للمعلّم): أضف ?reset=teacher إلى الرابط
+if(new URLSearchParams(location.search).get("reset")==="teacher"){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  history.replaceState(null,"",location.pathname);
+}
 // منع المحاولة الثانية على نفس الجهاز
 const done = store.get(KEY);
-if(done){
+if(done && done.name){
   showResult(done);
   $("rName").textContent = `${done.name}، لقد قدّمت هذا الامتحان من قبل`;
   $("sendStatus").className="status ok";
