@@ -12,7 +12,8 @@
    ========================================================= */
 </style>
 <script>
-  const TEACHER_EMAIL = "meshohamdan57@gmail.com"; // ← إيميل المعلّم
+  const TEACHER_EMAIL = "meshohamdan57@gmail.com"; // ← إيميل المعلّم (لزر الإرسال اليدوي)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUufi8G2Hi2uZbyDk6I2cyzINb4sM99ButsxJ5RkAxMzU748lvSOzWzrgrn0jffiEghg/exec";       // ← رابط Google Apps Script (ينتهي بـ /exec)
   const EXAM_ID = "python-basics-kids-v2";        // غيّره إذا أردت السماح بمحاولة جديدة على نفس الجهاز
 </script>
 <style>
@@ -294,19 +295,12 @@ function finish(){
   store.set(KEY, result);
   showResult(result);
 
-  const details = lines.join("\n\n");
   const payload = {
-    _subject: `نتيجة امتحان بايثون: ${student.name} — ${score}/100`,
-    _template: "box",
-    _captcha: "false",
-    "اسم الطالب": student.name,
-    "الصف": student.cls || "—",
-    "العلامة": `${score} / 100`,
-    "الإجابات الصحيحة": `${right} من ${QS.length}`,
-    "حسب المستوى": byLevel,
-    "المدة": `${mins} دقيقة تقريباً`,
-    "التاريخ": result.date,
-    "التفاصيل والحلول": details
+    subject: `نتيجة امتحان بايثون: ${student.name} — ${score}/100`,
+    name: student.name, cls: student.cls || "—", score, right, total: QS.length,
+    byLevel, mins, date: result.date,
+    answers: QS.map((q,i)=>({n:q.n, level:LEVEL[q.L][0], q:q.q, code:q.code||"",
+      given: answers[i]===null ? "— لم يُجب —" : q.opts[answers[i]], correct:q.opts[q.correct], ok: answers[i]===q.correct}))
   };
   sendEmail(payload, wrongShort, result);
 }
@@ -325,29 +319,22 @@ function showResult(r){
 
 async function sendEmail(payload, wrongShort, r){
   const st = $("sendStatus");
-  const configured = TEACHER_EMAIL && !TEACHER_EMAIL.includes("YOUR_EMAIL");
-  if(configured){
+  if(SCRIPT_URL && SCRIPT_URL.startsWith("https://script.google.com/")){
     try{
-      const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TEACHER_EMAIL), {
-        method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload)
-      });
+      // text/plain يجعل الطلب "بسيطاً" فلا يحتاج إلى CORS preflight
+      const res = await fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
       const j = await res.json().catch(()=>({}));
-      if(res.ok && String(j.success)!=="false"){
+      if(j.ok){
         st.className="status ok"; st.textContent="✅ تم إرسال نتيجتك إلى المعلّم بنجاح!";
         store.set(KEY, {...r, sent:true}); return;
       }
-      if(/activat/i.test(j.message||"")){
-        st.className="status wait";
-        st.textContent="📩 أول إرسال: وصلت رسالة تفعيل إلى إيميل المعلّم. بعد الضغط على Activate ستصل النتائج تلقائياً.";
-        return;
-      }
-      throw new Error(j.message||"send failed");
-    }catch(e){ /* ننتقل للخطة البديلة */ }
+      throw new Error(j.error||"send failed");
+    }catch(e){ console.warn("send error:", e); }
   }
   // خطة بديلة: فتح برنامج الإيميل برسالة جاهزة
   st.className="status err"; st.textContent="⚠️ لم نستطع الإرسال تلقائياً. اضغط الزر بالأسفل لإرسال النتيجة للمعلّم.";
   const body = `اسم الطالب: ${r.name}\nالصف: ${r.cls||"—"}\nالعلامة: ${r.score}/100 (${r.right} من ${r.total})\n${r.byLevel}\n\nالأخطاء:\n${wrongShort.join("\n")||"لا يوجد 🎉"}`;
-  $("mailBtn").href = `mailto:${configured?TEACHER_EMAIL:""}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`;
+  $("mailBtn").href = `mailto:${TEACHER_EMAIL}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(body)}`;
   $("fallback").classList.remove("hidden");
 }
 
