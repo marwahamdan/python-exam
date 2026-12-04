@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان أساسيات بايثون 🐍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ⚙️ الإعدادات — ضع إيميلك هنا
+   ========================================================= */
+</style>
+<script>
+  const TEACHER_EMAIL = "meshohamdan57@gmail.com"; // ← إيميل المعلّم
+  const EXAM_ID = "python-basics-kids-v1";         // غيّره إذا أردت السماح بمحاولة جديدة على نفس الجهاز
+</script>
+<style>
+:root{
+  --bg:#fff8ec; --card:#ffffff; --ink:#2b2d42; --muted:#6c6f80;
+  --pri:#3a86ff; --pri-d:#265fc0; --ok:#2a9d8f; --bad:#e63946; --sun:#ffbe0b; --pink:#ff6fa5;
+  --code-bg:#1e2235; --code-ink:#e8eaf6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);
+  background-image:radial-gradient(circle at 10% 10%,#ffe5b4 0 60px,transparent 61px),radial-gradient(circle at 90% 85%,#d6e6ff 0 90px,transparent 91px);
+  min-height:100vh;}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 8px 0 #f0e2c8,0 12px 30px rgba(0,0,0,.06);padding:28px}
+h1{margin:0 0 6px;font-size:30px}
+.sub{color:var(--muted);margin:0 0 20px}
+.mascot{font-size:64px;text-align:center;margin-bottom:6px}
+label{font-weight:600;display:block;margin:14px 0 6px}
+input[type=text]{width:100%;padding:12px 14px;border:2px solid #e3e6ef;border-radius:14px;font:inherit;font-size:17px}
+input[type=text]:focus{outline:none;border-color:var(--pri)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:12px 22px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;
+  background:var(--pri);color:#fff;box-shadow:0 5px 0 var(--pri-d);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--pri-d)}
+.btn.ghost{background:#eef1f8;color:var(--ink);box-shadow:0 5px 0 #d5dae8}
+.btn.green{background:var(--ok);box-shadow:0 5px 0 #1d6f65}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.rules{background:#f4f8ff;border-radius:16px;padding:14px 18px;margin:18px 0;line-height:1.9}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:4px 12px;border-radius:99px;font-size:14px;font-weight:700}
+.l1{background:#d8f3dc;color:#1b5e20}.l2{background:#fff3c4;color:#7a5b00}.l3{background:#ffe0cc;color:#8a3b00}.l4{background:#ffd6e0;color:#8a0033}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.bar{height:14px;background:#eceff6;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--sun),var(--pink),var(--pri));width:0;transition:width .3s}
+.qnum{font-weight:800;color:var(--muted)}
+.qtext{font-size:21px;font-weight:700;margin:6px 0 14px;line-height:1.7}
+pre.code{direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-ink);padding:16px 18px;border-radius:14px;font-size:17px;
+  font-family:Consolas,"Courier New",monospace;overflow:auto;margin:0 0 16px;line-height:1.6}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border:2.5px solid #e3e6ef;border-radius:16px;cursor:pointer;font-size:18px;background:#fff;transition:all .12s;text-align:right}
+.opt:hover{border-color:#b9c9f5;background:#f8faff}
+.opt.sel{border-color:var(--pri);background:#eaf1ff}
+.opt .dot{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#eef1f8;display:grid;place-items:center;font-weight:800}
+.opt.sel .dot{background:var(--pri);color:#fff}
+.opt code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"Courier New",monospace;font-size:17px;background:#f1f3f9;padding:2px 8px;border-radius:8px;white-space:pre}
+.nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;justify-content:center}
+.dots button{width:30px;height:30px;border-radius:9px;border:0;background:#eceff6;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted)}
+.dots button.ans{background:#cfe0ff;color:var(--pri-d)}
+.dots button.cur{outline:3px solid var(--sun)}
+.result{text-align:center}
+.score{font-size:76px;font-weight:800;margin:6px 0;color:var(--pri)}
+.stars{font-size:40px;letter-spacing:4px}
+.msg{font-size:20px;font-weight:700;margin:8px 0 16px}
+.status{margin-top:16px;padding:12px;border-radius:14px;font-weight:600}
+.status.ok{background:#e0f5ef;color:#1d6f65}.status.wait{background:#fff6d6;color:#7a5b00}.status.err{background:#ffe3e6;color:#a4161a}
+.hidden{display:none}
+.confetti{position:fixed;top:-20px;font-size:26px;animation:fall linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.modal{position:fixed;inset:0;background:rgba(20,22,40,.45);display:grid;place-items:center;padding:16px;z-index:10}
+.modal .card{max-width:420px;text-align:center}
+@media (max-width:520px){.card{padding:20px}.qtext{font-size:19px}.opt{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- شاشة البداية -->
+  <section id="start" class="card">
+    <div class="mascot">🐍💻</div>
+    <h1>امتحان أساسيات بايثون</h1>
+    <p class="sub">هيا نختبر ما تعلّمته عن لغة البرمجة بايثون!</p>
+    <label for="sname">اسمك الكامل</label>
+    <input type="text" id="sname" placeholder="مثال: سارة أحمد" autocomplete="off">
+    <label for="sclass">الصف / المجموعة (اختياري)</label>
+    <input type="text" id="sclass" placeholder="مثال: الصف الخامس" autocomplete="off">
+    <div class="rules">
+      📝 الامتحان فيه <b>40 سؤالاً</b>، لكل سؤال إجابة واحدة صحيحة.<br>
+      🧗 تبدأ الأسئلة سهلة ثم تصبح أصعب شيئاً فشيئاً.<br>
+      🔒 يمكنك تقديم الامتحان <b>مرة واحدة فقط</b>، فاقرأ كل سؤال بهدوء.<br>
+      🏆 في النهاية ستظهر علامتك من 100.
+      <div class="levels">
+        <span class="chip l1">⭐ سهل</span><span class="chip l2">⭐⭐ متوسط</span><span class="chip l3">⭐⭐⭐ صعب</span><span class="chip l4">🔥 تحدٍّ</span>
+      </div>
+    </div>
+    <button class="btn" id="startBtn">ابدأ الامتحان 🚀</button>
+  </section>
+
+  <!-- شاشة الأسئلة -->
+  <section id="quiz" class="card hidden">
+    <div class="top">
+      <span class="qnum" id="qnum"></span>
+      <span class="chip" id="qlevel"></span>
+    </div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="qtext" id="qtext"></div>
+    <pre class="code hidden" id="qcode"></pre>
+    <div class="opts" id="opts"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prevBtn">→ السابق</button>
+      <button class="btn" id="nextBtn">التالي ←</button>
+      <button class="btn green hidden" id="finishBtn">إنهاء وتسليم ✅</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- شاشة النتيجة -->
+  <section id="result" class="card result hidden">
+    <div class="mascot" id="rEmoji">🎉</div>
+    <h1 id="rName"></h1>
+    <div class="score" id="rScore"></div>
+    <div class="stars" id="rStars"></div>
+    <div class="msg" id="rMsg"></div>
+    <p class="sub" id="rDetail"></p>
+    <div id="sendStatus" class="status wait">⏳ جارٍ إرسال النتيجة إلى المعلّم...</div>
+    <div id="fallback" class="hidden" style="margin-top:14px">
+      <a class="btn" id="mailBtn" href="#">📧 أرسل النتيجة للمعلّم عبر الإيميل</a>
+    </div>
+  </section>
+</div>
+
+<!-- نافذة التأكيد -->
+<div class="modal hidden" id="confirmBox">
+  <div class="card">
+    <div class="mascot">🤔</div>
+    <p class="msg" id="confirmMsg"></p>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn ghost" id="cancelBtn">رجوع</button>
+      <button class="btn green" id="okBtn">نعم، سلّم</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================== الأسئلة ==================
+   q: نص السؤال | code: كود يظهر (اختياري) | o: الخيارات | a: رقم الإجابة الصحيحة (يبدأ من 0)
+   c: true إذا كانت الخيارات كوداً | L: المستوى 1..4
+================================================ */
+const QUESTIONS = [
+  // ⭐ المستوى 1 — سهل
+  {L:1,q:"أي أمر نستخدمه لطباعة كلام على الشاشة؟",o:["print()","input()","write()","show()"],a:0,c:true},
+  {L:1,q:"ماذا سيظهر على الشاشة؟",code:'print("Hello")',o:["Hello",'"Hello"',"print","سيظهر خطأ"],a:0},
+  {L:1,q:"أي رمز نستخدمه لكتابة ملاحظة (تعليق) لا ينفّذها الحاسوب؟",o:["#","//","--","**"],a:0,c:true},
+  {L:1,q:"ماذا سيظهر على الشاشة؟",code:"print(2 + 3)",o:["5","23","2 + 3","6"],a:0},
+  {L:1,q:"أي اسم من هذه الأسماء يصلح أن يكون اسم متغير؟",o:["my_name","2name","my-name","my name"],a:0,c:true},
+  {L:1,q:"ماذا سيظهر على الشاشة؟",code:"x = 7\nprint(x)",o:["7","x",'"x"',"سيظهر خطأ"],a:0},
+  {L:1,q:"ماذا سيظهر على الشاشة؟",code:"print(10 - 4)",o:["6","14","104","4"],a:0},
+  {L:1,q:'ما نوع القيمة "cat" ؟',o:["نص (str)","عدد صحيح (int)","عدد عشري (float)","منطقي (bool)"],a:0},
+  {L:1,q:"ماذا سيظهر على الشاشة؟",code:'print("Hi" + "!")',o:["Hi!","Hi + !","Hi !","سيظهر خطأ"],a:0},
+  {L:1,q:"أي أمر نستخدمه لنطلب من المستخدم أن يكتب شيئاً؟",o:["input()","print()","ask()","read()"],a:0,c:true},
+
+  // ⭐⭐ المستوى 2 — متوسط
+  {L:2,q:"ماذا سيظهر على الشاشة؟",code:"print(3 * 4)",o:["12","7","34","81"],a:0},
+  {L:2,q:"ماذا سيظهر على الشاشة؟",code:"print(10 / 2)",o:["5.0","5","20","8"],a:0},
+  {L:2,q:"ما نوع العدد 3.5 في بايثون؟",o:["float","int","str","bool"],a:0,c:true},
+  {L:2,q:"ماذا سيظهر على الشاشة؟",code:'print("ha" * 3)',o:["hahaha","ha3","ha ha ha","سيظهر خطأ"],a:0},
+  {L:2,q:"ماذا سيظهر على الشاشة؟",code:"print(7 > 3)",o:["True","False","7","4"],a:0},
+  {L:2,q:"ماذا سيظهر على الشاشة؟",code:"x = 5\nx = x + 2\nprint(x)",o:["7","5","52","x + 2"],a:0},
+  {L:2,q:"ماذا سيظهر على الشاشة؟",code:'print(len("Python"))',o:["6","5","7","Python"],a:0},
+  {L:2,q:"ماذا سيظهر على الشاشة؟ (القسمة الصحيحة //)",code:"print(10 // 3)",o:["3","3.33","1","30"],a:0},
+  {L:2,q:"ماذا سيظهر على الشاشة؟ (باقي القسمة %)",code:"print(10 % 3)",o:["1","3","0","10"],a:0},
+  {L:2,q:"ماذا سيظهر على الشاشة؟",code:'age = "10"\nprint(age + "5")',o:["105","15","10 5","سيظهر خطأ"],a:0},
+
+  // ⭐⭐⭐ المستوى 3 — صعب
+  {L:3,q:"ماذا سيظهر على الشاشة؟",code:'if 5 > 2:\n    print("Yes")\nelse:\n    print("No")',o:["Yes","No","Yes No","لا شيء"],a:0},
+  {L:3,q:"ماذا سيظهر على الشاشة؟",code:"for i in range(3):\n    print(i)",o:["0 1 2","1 2 3","0 1 2 3","3"],a:0},
+  {L:3,q:"ماذا سيظهر على الشاشة؟",code:'fruits = ["apple", "banana", "cherry"]\nprint(fruits[0])',o:["apple","banana","cherry","سيظهر خطأ"],a:0},
+  {L:3,q:"ماذا سيظهر على الشاشة؟",code:'fruits = ["apple", "banana", "cherry"]\nprint(fruits[-1])',o:["cherry","apple","banana","سيظهر خطأ"],a:0},
+  {L:3,q:"ماذا سيظهر على الشاشة؟",code:"nums = [1, 2, 3]\nnums.append(4)\nprint(len(nums))",o:["4","3","5","[1, 2, 3, 4]"],a:0},
+  {L:3,q:"أي رمز نستخدمه لنسأل: هل القيمتان متساويتان؟",o:["==","=","!=","=>"],a:0,c:true},
+  {L:3,q:"ماذا سيظهر على الشاشة؟",code:'print(int("8") + 2)',o:["10","82","8 2","سيظهر خطأ"],a:0},
+  {L:3,q:"ماذا سيظهر على الشاشة؟",code:'x = 4\nif x % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")',o:["Even","Odd","4","0"],a:0},
+  {L:3,q:"ماذا سيظهر على الشاشة؟",code:"print(True and False)",o:["False","True","TrueFalse","سيظهر خطأ"],a:0},
+  {L:3,q:"ماذا سيظهر على الشاشة؟",code:"count = 0\nwhile count < 3:\n    count = count + 1\nprint(count)",o:["3","2","4","0"],a:0},
+
+  // 🔥 المستوى 4 — تحدٍّ
+  {L:4,q:"ماذا سيظهر على الشاشة؟",code:'def greet(name):\n    return "Hi " + name\n\nprint(greet("Sara"))',o:["Hi Sara","Hi name","greet Sara","سيظهر خطأ"],a:0},
+  {L:4,q:"ماذا سيظهر على الشاشة؟",code:"total = 0\nfor n in range(1, 5):\n    total = total + n\nprint(total)",o:["10","15","5","4"],a:0},
+  {L:4,q:"ماذا سيظهر على الشاشة؟",code:'word = "Python"\nprint(word[1:4])',o:["yth","Pyt","ytho","tho"],a:0},
+  {L:4,q:"ماذا سيظهر على الشاشة؟",code:'legs = {"cat": 4, "bird": 2}\nprint(legs["bird"])',o:["2","4","bird","سيظهر خطأ"],a:0},
+  {L:4,q:"ماذا سيظهر على الشاشة؟",code:"print(str(5) * 2)",o:["55","10","5 5","سيظهر خطأ"],a:0},
+  {L:4,q:"ماذا سيظهر على الشاشة؟",code:"nums = [3, 1, 2]\nnums.sort()\nprint(nums)",o:["[1, 2, 3]","[3, 2, 1]","[3, 1, 2]","6"],a:0,c:true},
+  {L:4,q:"ماذا سيظهر على الشاشة؟",code:'for i in range(2, 10, 3):\n    print(i, end=" ")',o:["2 5 8","2 3 4 5 6 7 8 9","2 5 8 11","3 6 9"],a:0,c:true},
+  {L:4,q:"ماذا سيظهر على الشاشة؟",code:"def square(n):\n    return n * n\n\nprint(square(3) + 1)",o:["10","7","9","16"],a:0},
+  {L:4,q:"ماذا سيظهر على الشاشة؟",code:'x = 10\nif x > 15:\n    print("A")\nelif x > 5:\n    print("B")\nelse:\n    print("C")',o:["B","A","C","B C"],a:0},
+  {L:4,q:"كم نجمة * ستظهر على الشاشة؟",code:'for i in range(3):\n    for j in range(2):\n        print("*")',o:["6","5","3","2"],a:0},
+];
+
+const LEVEL = {1:["⭐ سهل","l1"],2:["⭐⭐ متوسط","l2"],3:["⭐⭐⭐ صعب","l3"],4:["🔥 تحدٍّ","l4"]};
+const LETTERS = ["أ","ب","ج","د"];
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const KEY = "exam_done_" + EXAM_ID;
+
+// خلط الخيارات لكل سؤال مع حفظ الإجابة الصحيحة
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+const QS = QUESTIONS.map((q,i)=>{
+  const order = shuffle([0,1,2,3]);
+  return {...q, n:i+1, opts:order.map(k=>q.o[k]), correct:order.indexOf(q.a)};
+});
+
+let cur = 0, answers = new Array(QS.length).fill(null), student = {name:"",cls:""}, started=null;
+
+function isCodeOpt(q,txt){ return q.c || /^[\x00-\x7F]+$/.test(txt); }
+
+function render(){
+  const q = QS[cur];
+  $("qnum").textContent = `السؤال ${q.n} من ${QS.length}`;
+  $("qlevel").textContent = LEVEL[q.L][0]; $("qlevel").className = "chip " + LEVEL[q.L][1];
+  $("prog").style.width = ((answers.filter(a=>a!==null).length)/QS.length*100) + "%";
+  $("qtext").textContent = q.q;
+  if(q.code){ $("qcode").textContent = q.code; $("qcode").classList.remove("hidden"); }
+  else $("qcode").classList.add("hidden");
+  const box = $("opts"); box.innerHTML = "";
+  q.opts.forEach((t,i)=>{
+    const b = document.createElement("button");
+    b.type="button"; b.className = "opt" + (answers[cur]===i ? " sel":"");
+    const d = document.createElement("span"); d.className="dot"; d.textContent = LETTERS[i];
+    b.appendChild(d);
+    if(isCodeOpt(q,t)){ const c=document.createElement("code"); c.textContent=t; b.appendChild(c); }
+    else { const s=document.createElement("span"); s.textContent=t; b.appendChild(s); }
+    b.onclick = ()=>{ answers[cur]=i; render(); };
+    box.appendChild(b);
+  });
+  $("prevBtn").disabled = cur===0;
+  const last = cur===QS.length-1;
+  $("nextBtn").classList.toggle("hidden", last);
+  $("finishBtn").classList.toggle("hidden", !last);
+  const dots = $("dots"); dots.innerHTML="";
+  QS.forEach((_,i)=>{
+    const b=document.createElement("button"); b.textContent=i+1;
+    b.className=(answers[i]!==null?"ans ":"")+(i===cur?"cur":"");
+    b.onclick=()=>{cur=i;render()}; dots.appendChild(b);
+  });
+}
+
+$("startBtn").onclick = ()=>{
+  const n = $("sname").value.trim();
+  if(n.length<2){ $("sname").focus(); $("sname").style.borderColor="var(--bad)"; return; }
+  student = {name:n, cls:$("sclass").value.trim()};
+  started = new Date();
+  $("start").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  render();
+};
+$("prevBtn").onclick = ()=>{ if(cur>0){cur--;render()} };
+$("nextBtn").onclick = ()=>{ if(cur<QS.length-1){cur++;render();window.scrollTo({top:0,behavior:"smooth"})} };
+$("finishBtn").onclick = ()=>{
+  const left = answers.filter(a=>a===null).length;
+  $("confirmMsg").textContent = left
+    ? `لم تُجب عن ${left} ${left===1?"سؤال":"أسئلة"}. هل تريد التسليم الآن؟ لن تستطيع التعديل بعد ذلك.`
+    : "أحسنت! أجبت عن كل الأسئلة. هل أنت متأكد أنك تريد التسليم؟";
+  $("confirmBox").classList.remove("hidden");
+};
+$("cancelBtn").onclick = ()=> $("confirmBox").classList.add("hidden");
+$("okBtn").onclick = ()=>{ $("confirmBox").classList.add("hidden"); finish(); };
+
+function finish(){
+  let right = 0;
+  const lines = [], wrongShort = [];
+  QS.forEach((q,i)=>{
+    const ok = answers[i]===q.correct;
+    if(ok) right++;
+    const given = answers[i]===null ? "— لم يُجب —" : q.opts[answers[i]];
+    const correctTxt = q.opts[q.correct];
+    lines.push(`${ok?"✅":"❌"} س${q.n} [${LEVEL[q.L][0]}] ${q.q}${q.code?"\n   الكود: "+q.code.replace(/\n/g," ⏎ "):""}\n   إجابة الطالب: ${given}\n   الإجابة الصحيحة: ${correctTxt}`);
+    if(!ok) wrongShort.push(`س${q.n}: أجاب «${given}» والصحيح «${correctTxt}»`);
+  });
+  const score = Math.round(right/QS.length*1000)/10; // من 100
+  const mins = Math.max(1,Math.round((new Date()-started)/60000));
+  const byLevel = [1,2,3,4].map(L=>{
+    const qs = QS.filter(q=>q.L===L); const r = qs.filter(q=>answers[q.n-1]===q.correct).length;
+    return `${LEVEL[L][0]}: ${r}/${qs.length}`;
+  }).join(" | ");
+
+  const result = {name:student.name, cls:student.cls, score, right, total:QS.length, date:new Date().toLocaleString("ar"), mins, byLevel};
+  store.set(KEY, result);
+  showResult(result);
+
+  const details = lines.join("\n\n");
+  const payload = {
+    _subject: `نتيجة امتحان بايثون: ${student.name} — ${score}/100`,
+    _template: "box",
+    _captcha: "false",
+    "اسم الطالب": student.name,
+    "الصف": student.cls || "—",
+    "العلامة": `${score} / 100`,
+    "الإجابات الصحيحة": `${right} من ${QS.length}`,
+    "حسب المستوى": byLevel,
+    "المدة": `${mins} دقيقة تقريباً`,
+    "التاريخ": result.date,
+    "التفاصيل والحلول": details
+  };
+  sendEmail(payload, wrongShort, result);
+}
+
+function showResult(r){
+  $("start").classList.add("hidden"); $("quiz").classList.add("hidden"); $("result").classList.remove("hidden");
+  $("rName").textContent = `أحسنت يا ${r.name}!`;
+  $("rScore").textContent = `${r.score}/100`;
+  const stars = r.score>=90?5:r.score>=75?4:r.score>=60?3:r.score>=40?2:1;
+  $("rStars").textContent = "⭐".repeat(stars) + "☆".repeat(5-stars);
+  $("rEmoji").textContent = stars>=4?"🏆":stars>=3?"🎉":"💪";
+  $("rMsg").textContent = stars>=5?"ممتاز! أنت مبرمج بايثون رائع 🐍":stars>=4?"رائع جداً! أنت قريب من القمة":stars>=3?"جيد! استمر في التدرّب وستصبح أقوى":"لا بأس! التدريب يصنع الأبطال، حاول أن تراجع الدروس";
+  $("rDetail").textContent = `أجبت إجابة صحيحة عن ${r.right} من ${r.total} سؤالاً`;
+  if(r.score>=60) confetti();
+}
+
+async function sendEmail(payload, wrongShort, r){
+  const st = $("sendStatus");
+  const configured = TEACHER_EMAIL && !TEACHER_EMAIL.includes("YOUR_EMAIL");
+  if(configured){
+    try{
+      const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TEACHER_EMAIL), {
+        method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload)
+      });
+      const j = await res.json().catch(()=>({}));
+      if(res.ok && String(j.success)!=="false"){
+        st.className="status ok"; st.textContent="✅ تم إرسال نتيجتك إلى المعلّم بنجاح!";
+        store.set(KEY, {...r, sent:true}); return;
+      }
+      throw new Error(j.message||"send failed");
+    }catch(e){ /* ننتقل للخطة البديلة */ }
+  }
+  // خطة بديلة: فتح برنامج الإيميل برسالة جاهزة
+  st.className="status err"; st.textContent="⚠️ لم نستطع الإرسال تلقائياً. اضغط الزر بالأسفل لإرسال النتيجة للمعلّم.";
+  const body = `اسم الطالب: ${r.name}\nالصف: ${r.cls||"—"}\nالعلامة: ${r.score}/100 (${r.right} من ${r.total})\n${r.byLevel}\n\nالأخطاء:\n${wrongShort.join("\n")||"لا يوجد 🎉"}`;
+  $("mailBtn").href = `mailto:${configured?TEACHER_EMAIL:""}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`;
+  $("fallback").classList.remove("hidden");
+}
+
+function confetti(){
+  const e=["🎉","⭐","🐍","🎈","✨"];
+  for(let i=0;i<40;i++){const s=document.createElement("div");s.className="confetti";s.textContent=e[i%e.length];
+    s.style.left=Math.random()*100+"vw";s.style.animationDuration=(2+Math.random()*2.5)+"s";s.style.animationDelay=Math.random()*.8+"s";
+    document.body.appendChild(s);setTimeout(()=>s.remove(),5000);}
+}
+
+// منع المحاولة الثانية على نفس الجهاز
+const done = store.get(KEY);
+if(done){
+  showResult(done);
+  $("rName").textContent = `${done.name}، لقد قدّمت هذا الامتحان من قبل`;
+  $("sendStatus").className="status ok";
+  $("sendStatus").textContent = "🔒 الامتحان يُقدَّم مرة واحدة فقط. هذه نتيجتك السابقة.";
+}
+</script>
+</body>
+</html>
